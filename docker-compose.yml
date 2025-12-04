@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  beehive-gpu:
+    build: .
+    container_name: beehive-yolo-gpu
+    ports:
+      - "8888:8888"
+    volumes:
+      - "./Bee Detecter:/app/Bee Detecter"
+      - ./runs:/app/runs
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+    profiles:
+      - gpu
+
+  beehive-cpu:
+    build:
+      context: .
+      dockerfile: Dockerfile.cpu
+    container_name: beehive-yolo-cpu
+    ports:
+      - "8888:8888"
+    volumes:
+      - "./Bee Detecter:/app/Bee Detecter"
+      - ./runs:/app/runs
+    profiles:
+      - cpu
