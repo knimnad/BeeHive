@@ -1,0 +1,10 @@
+Image: Queen_with_71.jpeg
+Confidence threshold: 0.2
+========================================
+Bee Counts:
+----------------------------------------
+Queen bee: 1
+bee: 73
+drone: 0
+----------------------------------------
+Total bees detected: 74

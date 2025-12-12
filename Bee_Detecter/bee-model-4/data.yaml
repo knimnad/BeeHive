@@ -1,0 +1,13 @@
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 3
+names: ['Queen bee', 'bee', 'drone']
+
+roboflow:
+  workspace: sharf-l0zyx
+  project: bee-model
+  version: 4
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/sharf-l0zyx/bee-model/dataset/4

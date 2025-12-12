@@ -1,0 +1,7 @@
+Image: Queen_with_243.jpg
+Confidence: 0.2
+========================================
+Queen bee: 0
+bee: 235
+drone: 0
+Total: 235

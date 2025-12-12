@@ -1,0 +1,47 @@
+
+# YOLOv11m-seg + MS-LSAM for Bee Detection
+# Classes: Queen bee, bee, drone
+
+nc: 3  # number of classes
+scales:
+  # YOLOv11m: [depth_multiple, width_multiple, max_channels]
+  # m has full width (1.0) vs s (0.5) = ~2x more channels
+  m: [0.50, 1.00, 512]
+
+# Backbone with MS-LSAM
+backbone:
+  - [-1, 1, Conv, [64, 3, 2]]           # 0: P1/2
+  - [-1, 1, Conv, [128, 3, 2]]          # 1: P2/4
+  - [-1, 3, C2f, [128, True]]           # 2
+  - [-1, 1, Conv, [256, 3, 2]]          # 3: P3/8
+  - [-1, 6, C2f, [256, True]]           # 4
+  - [-1, 1, MS_LSAM, []]                # 5: MS-LSAM P3 (auto-channels)
+  - [-1, 1, Conv, [512, 3, 2]]          # 6: P4/16
+  - [-1, 6, C2f, [512, True]]           # 7
+  - [-1, 1, MS_LSAM, []]                # 8: MS-LSAM P4 (auto-channels)
+  - [-1, 1, Conv, [1024, 3, 2]]         # 9: P5/32
+  - [-1, 3, C2f, [1024, True]]          # 10
+  - [-1, 1, MS_LSAM, []]                # 11: MS-LSAM P5 (auto-channels)
+  - [-1, 1, SPPF, [1024, 5]]            # 12
+
+# Neck + Head (Ultralytics convention)
+head:
+  # Neck: PAN/FPN fusion
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]]  # 13
+  - [[-1, 8], 1, Concat, [1]]                    # 14
+  - [-1, 3, C2f, [512]]                          # 15
+
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]]  # 16
+  - [[-1, 5], 1, Concat, [1]]                    # 17
+  - [-1, 3, C2f, [256]]                          # 18: P3/8
+
+  - [-1, 1, Conv, [256, 3, 2]]                   # 19
+  - [[-1, 15], 1, Concat, [1]]                   # 20
+  - [-1, 3, C2f, [512]]                          # 21: P4/16
+
+  - [-1, 1, Conv, [512, 3, 2]]                   # 22
+  - [[-1, 12], 1, Concat, [1]]                   # 23
+  - [-1, 3, C2f, [1024]]                         # 24: P5/32
+
+  # Head: segmentation output
+  - [[18, 21, 24], 1, Segment, [nc, 32, 256]]   # 25: Segment head

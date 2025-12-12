@@ -1,0 +1,7 @@
+Image: Queen_with_90.jpeg
+Confidence: 0.2
+========================================
+Queen bee: 0
+bee: 70
+drone: 2
+Total: 72
